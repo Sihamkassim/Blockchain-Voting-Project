@@ -12,16 +12,18 @@ export const Input = ({
         </label>
       )}
       <input
+        {...props}
         className={`
-          w-full px-4 py-3 
-          bg-dark-700/50 border border-white/10 rounded-xl
+          w-full px-4 py-3 rounded-xl
+          bg-dark-700/50 border border-white/10
           text-white placeholder-white/30
           focus:outline-none focus:border-neon-blue/50 focus:ring-2 focus:ring-neon-blue/20
-          transition-all duration-300
+          transition-all duration-200
+          relative z-10
+          pointer-events-auto
           ${error ? 'border-neon-pink focus:border-neon-pink focus:ring-neon-pink/20' : ''}
           ${className}
         `}
-        {...props}
       />
       {error && (
         <p className="mt-2 text-sm text-neon-pink flex items-center gap-1">

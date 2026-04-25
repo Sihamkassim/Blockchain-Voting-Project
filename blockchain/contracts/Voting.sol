@@ -10,13 +10,17 @@ contract Voting {
 
     address public owner;
     uint public candidatesCount;
-    uint public endTime;
+    bool public isVotingOpen;  // Admin controls this
+    uint public votingStartTime;  // For display purposes
+    uint public votingEndTime;    // For display purposes
 
     mapping(uint => Candidate) public candidates;
     mapping(address => bool) public hasVoted;
 
     event CandidateAdded(uint id, string name);
     event Voted(address voter, uint candidateId);
+    event VotingStarted(uint startTime);
+    event VotingEnded(uint endTime);
 
     modifier onlyOwner() {
         require(msg.sender == owner, "Not owner");
@@ -24,16 +28,17 @@ contract Voting {
     }
 
     modifier votingActive() {
-        require(block.timestamp < endTime, "Voting ended");
+        require(isVotingOpen, "Voting is not open");
         _;
     }
 
-    constructor(uint _duration) {
+    constructor() {
         owner = msg.sender;
-        endTime = block.timestamp + _duration;
+        isVotingOpen = false;  // Admin must manually start voting
     }
 
     function addCandidate(string memory _name) public onlyOwner {
+        require(!isVotingOpen, "Cannot add candidates while voting is open");
         candidatesCount++;
         candidates[candidatesCount] = Candidate(
             candidatesCount,
@@ -41,6 +46,23 @@ contract Voting {
             0
         );
         emit CandidateAdded(candidatesCount, _name);
+    }
+
+    // Admin: Start voting
+    function startVoting() public onlyOwner {
+        require(!isVotingOpen, "Voting is already open");
+        require(candidatesCount > 0, "Add candidates before starting");
+        isVotingOpen = true;
+        votingStartTime = block.timestamp;
+        emit VotingStarted(votingStartTime);
+    }
+
+    // Admin: Stop voting
+    function endVoting() public onlyOwner {
+        require(isVotingOpen, "Voting is already closed");
+        isVotingOpen = false;
+        votingEndTime = block.timestamp;
+        emit VotingEnded(votingEndTime);
     }
 
     function vote(uint _candidateId) public votingActive {
@@ -79,13 +101,14 @@ contract Voting {
     }
 
     function getTimeRemaining() public view returns (uint) {
-        if (block.timestamp >= endTime) {
+        // Returns time elapsed since voting started (for info only)
+        if (votingStartTime == 0) {
             return 0;
         }
-        return endTime - block.timestamp;
+        return block.timestamp - votingStartTime;
     }
 
     function isVotingActive() public view returns (bool) {
-        return block.timestamp < endTime;
+        return isVotingOpen;
     }
 }

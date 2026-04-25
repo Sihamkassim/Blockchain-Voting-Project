@@ -1,10 +1,12 @@
-// Contract ABI - Replace with your deployed contract address
+// Contract ABI - Admin-controlled voting (no time limit)
 export const CONTRACT_ABI = [
+  // Constructor - no parameters
   {
-    "inputs": [{"internalType": "uint256", "name": "_duration", "type": "uint256"}],
+    "inputs": [],
     "stateMutability": "nonpayable",
     "type": "constructor"
   },
+  // Admin: Add candidate
   {
     "inputs": [{"internalType": "string", "name": "_name", "type": "string"}],
     "name": "addCandidate",
@@ -12,31 +14,31 @@ export const CONTRACT_ABI = [
     "stateMutability": "nonpayable",
     "type": "function"
   },
-  {
-    "inputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
-    "name": "candidates",
-    "outputs": [
-      {"internalType": "uint256", "name": "id", "type": "uint256"},
-      {"internalType": "string", "name": "name", "type": "string"},
-      {"internalType": "uint256", "name": "voteCount", "type": "uint256"}
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
+  // Admin: Start voting
   {
     "inputs": [],
-    "name": "candidatesCount",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
-    "stateMutability": "view",
+    "name": "startVoting",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
+  // Admin: End voting
   {
     "inputs": [],
-    "name": "endTime",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
-    "stateMutability": "view",
+    "name": "endVoting",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
+  // Voter: Cast vote
+  {
+    "inputs": [{"internalType": "uint256", "name": "_candidateId", "type": "uint256"}],
+    "name": "vote",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  // View: Get all candidates
   {
     "inputs": [],
     "name": "getCandidates",
@@ -53,13 +55,7 @@ export const CONTRACT_ABI = [
     "stateMutability": "view",
     "type": "function"
   },
-  {
-    "inputs": [],
-    "name": "getTimeRemaining",
-    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
-    "stateMutability": "view",
-    "type": "function"
-  },
+  // View: Get winner
   {
     "inputs": [],
     "name": "getWinner",
@@ -67,6 +63,47 @@ export const CONTRACT_ABI = [
       {"internalType": "string", "name": "winnerName", "type": "string"},
       {"internalType": "uint256", "name": "winnerVoteCount", "type": "uint256"}
     ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  // View: Single candidate
+  {
+    "inputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "name": "candidates",
+    "outputs": [
+      {"internalType": "uint256", "name": "id", "type": "uint256"},
+      {"internalType": "string", "name": "name", "type": "string"},
+      {"internalType": "uint256", "name": "voteCount", "type": "uint256"}
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  // State Variables
+  {
+    "inputs": [],
+    "name": "candidatesCount",
+    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "isVotingOpen",
+    "outputs": [{"internalType": "bool", "name": "", "type": "bool"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "votingStartTime",
+    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "votingEndTime",
+    "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
     "stateMutability": "view",
     "type": "function"
   },
@@ -79,25 +116,12 @@ export const CONTRACT_ABI = [
   },
   {
     "inputs": [],
-    "name": "isVotingActive",
-    "outputs": [{"internalType": "bool", "name": "", "type": "bool"}],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
     "name": "owner",
     "outputs": [{"internalType": "address", "name": "", "type": "address"}],
     "stateMutability": "view",
     "type": "function"
   },
-  {
-    "inputs": [{"internalType": "uint256", "name": "_candidateId", "type": "uint256"}],
-    "name": "vote",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
+  // Events
   {
     "anonymous": false,
     "inputs": [
@@ -115,12 +139,24 @@ export const CONTRACT_ABI = [
     ],
     "name": "Voted",
     "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [{"indexed": false, "internalType": "uint256", "name": "startTime", "type": "uint256"}],
+    "name": "VotingStarted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [{"indexed": false, "internalType": "uint256", "name": "endTime", "type": "uint256"}],
+    "name": "VotingEnded",
+    "type": "event"
   }
 ];
 
-// REPLACE THIS WITH YOUR DEPLOYED CONTRACT ADDRESS
-export const CONTRACT_ADDRESS = "0x0000000000000000000000000000000000000000";
+// DEPLOYED CONTRACT ADDRESS - Sepolia Testnet
+export const CONTRACT_ADDRESS = "0x3879eDCD7d713004a7a2DDFDDe7ef9565DA8272c";
 
 // Sepolia Network Configuration
 export const SEPOLIA_CHAIN_ID = "0xaa36a7"; // 11155111 in hex
-export const SEPOLIA_RPC_URL = "https://rpc.sepolia.org";
+export const SEPOLIA_RPC_URL = "https://eth-sepolia.g.alchemy.com/v2/Vr_4YBp79gf6y3pVCq9o2";

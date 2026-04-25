@@ -37,8 +37,8 @@
       ]
     },
     "C:\\Users\\HP\\Desktop\\project\\blockchain-voting-project\\blockchain\\contracts\\Voting.sol": {
-      "lastModificationDate": 1776847280899,
-      "contentHash": "b6e89ca414cd452067e3a98d940194c0",
+      "lastModificationDate": 1777121456152,
+      "contentHash": "bd83e6c2cc02a6a9ee622e6aa1227c5d",
       "sourceName": "contracts/Voting.sol",
       "solcConfig": {
         "version": "0.8.19",

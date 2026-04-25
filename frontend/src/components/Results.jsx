@@ -3,6 +3,21 @@ import { Badge } from './ui/Badge';
 
 function Results({ winner, candidates }) {
   const totalVotes = candidates.reduce((sum, c) => sum + Number(c.voteCount), 0);
+  
+  // No winner or no votes yet
+  if (!winner || totalVotes === 0) {
+    return (
+      <section className="max-w-6xl mx-auto px-4">
+        <h2 className="font-display text-3xl font-bold text-center mb-8">
+          <span className="gradient-text">Election Results</span>
+        </h2>
+        <Card className="max-w-2xl mx-auto p-8 text-center">
+          <p className="text-white/50">No votes have been cast yet.</p>
+        </Card>
+      </section>
+    );
+  }
+  
   const winnerPercentage = totalVotes > 0 ? ((winner.voteCount / totalVotes) * 100).toFixed(1) : 0;
   
   return (

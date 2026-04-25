@@ -1,29 +1,28 @@
-// For Hardhat 2.x with ESM, we need to use dynamic import
+// Hardhat 2.x CommonJS syntax
+const hre = require("hardhat");
+const fs = require("fs");
+
 async function main() {
-  const votingDuration = 3600;
+  console.log("Deploying Voting contract (admin-controlled)...");
+  console.log("Note: Admin must manually start/stop voting");
 
-  console.log("Deploying Voting contract...");
-  console.log(`Voting duration: ${votingDuration} seconds (1 hour)`);
+  const Voting = await hre.ethers.getContractFactory("Voting");
+  const voting = await Voting.deploy();
 
-  // Dynamic import to get hardhat runtime
-  const hardhat = await import("hardhat");
-  const { ethers } = hardhat;
+  await voting.deployed();
 
-  const Voting = await ethers.getContractFactory("Voting");
-  const voting = await Voting.deploy(votingDuration);
+  const address = voting.address;
 
-  await voting.waitForDeployment();
-
-  const address = await voting.getAddress();
-
-  console.log(`\nContract deployed to: ${address}`);
-  console.log(`Voting End Time: ${new Date(Date.now() + votingDuration * 1000).toISOString()}`);
+  console.log(`\n✅ Contract deployed to: ${address}`);
+  console.log("Next steps:");
+  console.log("1. Add candidates (admin only)");
+  console.log("2. Call startVoting() when ready to begin");
+  console.log("3. Call endVoting() when presentation is done");
 
   // Save deployment info
-  const fs = await import("fs");
   fs.writeFileSync(
     "deployment-info.json",
-    JSON.stringify({ address, votingDuration, deployedAt: new Date().toISOString() }, null, 2)
+    JSON.stringify({ address, deployedAt: new Date().toISOString(), adminControlled: true }, null, 2)
   );
   console.log("Deployment info saved to deployment-info.json");
 }
