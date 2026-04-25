@@ -1,0 +1,27 @@
+{
+  "name": "blockchain-voting-contract",
+  "version": "1.0.0",
+  "description": "Blockchain voting smart contract",
+  "main": "index.js",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "deploy": "npx hardhat run scripts/deploy.js --network sepolia",
+    "deploy:local": "npx hardhat run scripts/deploy.js --network hardhat",
+    "test": "npx hardhat test",
+    "node": "npx hardhat node"
+  },
+  "keywords": [
+    "blockchain",
+    "voting",
+    "ethereum",
+    "solidity"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.6.1",
+    "hardhat": "^2.22.10"
+  },
+  "type": "module"
+}
