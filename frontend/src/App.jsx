@@ -112,7 +112,7 @@ function App() {
     return result;
   };
 
-  const totalVotes = candidates.reduce((sum, c) => sum + (c.voteCount || 0), 0);
+  const totalVotes = candidates.reduce((sum, c) => sum + Number(c.voteCount || 0), 0);
 
   return (
     <div className="min-h-screen pb-12 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-dark-800 via-dark-900 to-black">

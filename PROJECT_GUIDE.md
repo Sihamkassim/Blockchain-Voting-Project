@@ -298,31 +298,31 @@ export const CONTRACT_ABI = [...];  // ABI array
 ## Architecture Diagram
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    FRONTEND (React)                      │
+┌────────────────────────────────────────────────────────┐
+│                    FRONTEND (React)                    │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
 │  │ Admin Panel  │  │ Candidates   │  │  Results     │  │
 │  │ (Start/Stop) │  │ (Vote UI)    │  │  (Winner)    │  │
 │  └──────────────┘  └──────────────┘  └──────────────┘  │
-│                                                          │
-│  ┌─────────────────────────────────────────────────────┐  │
-│  │        Custom Hooks (Ethers.js)                    │  │
-│  │  useVotingContract → useVotingData → useVotingActions│  │
-│  └─────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────┘
+│                                                        │
+│  ┌─────────────────────────────────────────────────────┐
+│  │        Custom Hooks (Ethers.js)                     │
+│  │  useVotingContract → useVotingData → useVotingActions│
+│  └─────────────────────────────────────────────────────┘
+└────────────────────────────────────────────────────────┘
                            │
                            │ JSON-RPC (Alchemy)
                            ▼
 ┌─────────────────────────────────────────────────────────┐
-│              ETHEREUM SEPOLIA TESTNET                     │
-│  ┌─────────────────────────────────────────────────────┐  │
-│  │              VOTING CONTRACT (Solidity)            │  │
-│  │                                                    │  │
-│  │   • addCandidate()  ← Owner only                 │  │
-│  │   • startVoting()   ← Owner only                 │  │
-│  │   • endVoting()     ← Owner only                 │  │
-│  │   • vote()          ← One per address            │  │
-│  │   • getWinner()     ← View function              │  │
+│              ETHEREUM SEPOLIA TESTNET                   │
+│  ┌─────────────────────────────────────────────────────┐│
+│  │              VOTING CONTRACT (Solidity)            │ │
+│  │                                                    │ │
+│  │   • addCandidate()  ← Owner only                 │ │
+│  │   • startVoting()   ← Owner only                 │ │
+│  │   • endVoting()     ← Owner only                 │ │
+│  │   • vote()          ← One per address            │ │
+│  │   • getWinner()     ← View function              │ │
 │  │                                                    │  │
 │  │   State: candidates[], hasVoted[], isVotingOpen  │  │
 │  └─────────────────────────────────────────────────────┘  │
