@@ -61,7 +61,7 @@ function Results({ winner, candidates }) {
       </h3>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {candidates
+        {[...candidates]
           .sort((a, b) => Number(b.voteCount) - Number(a.voteCount))
           .map((candidate, index) => {
             const percentage = totalVotes > 0 ? (Number(candidate.voteCount) / totalVotes * 100).toFixed(1) : 0;
